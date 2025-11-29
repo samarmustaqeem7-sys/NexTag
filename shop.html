@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRODUCTS</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5ebe0;
+}
+
+/* ----------------------------- */
+/* NAVBAR */
+/* ----------------------------- */
+nav {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #55091f; /* solid brown color */
+  /* backdrop-filter: blur(14px);  <- ye line hata do */
+  padding: 18px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  animation: slideDown 1s ease;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* LOGO */
+.logo {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  cursor: pointer;
+  display: inline-block;
+  background: linear-gradient(90deg, #8b5e2b, #8b5e2b, #8b5e2b);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 3s infinite linear;
+  transition: transform 0.4s ease;
+}
+
+.logo:hover {
+  transform: scale(1.15) rotate(-2deg);
+}
+
+@keyframes shine {
+  0% { filter: brightness(0.8); letter-spacing: 4px; }
+  50% { filter: brightness(1.5); letter-spacing: 6px; }
+  100% { filter: brightness(0.8); letter-spacing: 4px; }
+}
+
+/* NAVBAR LINKS */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-size: 16px;
+  color: white;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* ICON STYLE */
+nav ul li a i {
+  margin-right: 8px;
+  font-size: 16px;
+  background: linear-gradient(90deg, #c79b62, #6d4c1e, #e6c79b);
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: 0.4s ease;
+}
+
+/* Hover underline */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  background: goldenrod;
+  transition: 0.4s ease;
+}
+
+nav ul li a:hover::after {
+  left: 0;
+}
+
+/* Hover effects */
+nav ul li a:hover {
+  color: #b38b59;
+  text-shadow: 0 0 12px rgba(179, 139, 89, 0.6);
+}
+
+nav ul li a:hover i {
+  transform: translateY(-3px) scale(1.2);
+  filter: drop-shadow(0 0 6px rgba(179, 139, 89, 0.7));
+}
+
+/* ----------------------------- */
+/* SIDEBAR */
+/* ----------------------------- */
+.sidebar{
+  position:fixed;
+  top:0;
+  right:-300px;
+  width:260px;
+  height:100%;
+  background:#f5ebe0;
+  padding:25px;
+  z-index:2000;
+  transition:.4s;
+}
+
+.sidebar.open{right:0;}
+
+.sidebar a{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  color:white;
+  margin:18px 0;
+  text-decoration:none;
+  font-size:18px;
+}
+
+.sidebar a i{color:white;}
+
+.close-btn{
+  font-size:26px;
+  text-align:right;
+  color:white;
+  cursor:pointer;
+}
+
+/* ----------------------------- */
+/* CARDS */
+/* ----------------------------- */
+.cards-container {
+  margin-top:130px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 40px;
+}
+
+.card {
+  background:white;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+  text-align: center;
+}
+
+.card-content button {
+  width: 170px;
+  padding: 10px;
+  border: none;
+  background: maroon;
+  color: white;
+  font-size: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-content button:hover {
+  background: black;
+  color: white;
+}
+
+/* ----------------------------- */
+/* FOOTER STYLING               */
+/* ----------------------------- */
+.luxury-footer {
+    background: #f8f1e7;
+    padding: 60px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column {
+    flex: 1 1 220px;
+    min-width: 200px;
+}
+
+.footer-column h2, 
+.footer-column h3 {
+    color: var(--maroon);
+    margin-bottom: 15px;
+}
+
+.footer-column p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: var(--maroon);
+    text-decoration: underline;
+}
+
+/* Contact links */
+.footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.footer-contact a:hover {
+    color: var(--maroon);
+}
+
+/* Social icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    color: #222;
+    font-size: 16px;
+    transition: 0.3s;
+    border: 1px solid #ccc;
+}
+
+.social-icons a:hover {
+    background: lightgoldenrodyellow;
+    color: black;
+    border-color: var(--maroon);
+}
+
+/* Responsive Footer */
+@media(max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+
+
+
+/* ----------------------------- */
+/* RESPONSIVE CARDS */
+/* ----------------------------- */
+@media(max-width:900px){.cards-container {grid-template-columns: repeat(3,1fr);}}
+@media(max-width:768px){.cards-container {grid-template-columns: repeat(2,1fr); padding:20px; gap:15px;}}
+@media(max-width:480px){.cards-container {grid-template-columns: repeat(1,1fr); padding:15px;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" style="color: white;">NEXTAG</div>
+  <ul>
+    <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="shop.html"><i class="fa-solid fa-bag-shopping"></i>Products</a></li>
+    <li><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact</a></li>
+    <li><a href="about.html"><i class="fa-solid fa-star"></i>About</a></li>
+    <li><a href="CHOICES.html"><i class="fa-solid fa-list-check"></i>Choices</a></li>
+  </ul>
+</nav>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="close-btn" id="closeSidebar"><i class="fa-solid fa-times"></i></div>
+  <a href="#"><i class="fa-solid fa-home"></i> Home</a>
+  <a href="SHOP (2).HTML"><i class="fa-solid fa-bag-shopping"></i> Collection</a>
+  <a href="#"><i class="fa-solid fa-star"></i> Reviews</a>
+  <a href="#"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+  <a href="#"><i class="fa-solid fa-phone"></i> Contact</a>
+</div>
+
+<!-- CARDS -->
+<div class="cards-container">
+
+  <!-- CARD 1 -->
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1682745230951-8a5aa9a474a0?w=500" />
+    <div class="card-content">
+      <h3>SATCHEL WOMEN HANDBAG</h3>
+      <h4>$190</h4>
+   <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/1bzpaSO5ldHJ41gErTuCZgfRqQiCLNpfu/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card">
+    <img src="data:image/jpeg;base64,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" />
+    <div class="card-content">
+      <h3>FLAP WOMEN HANDBAG</h3>
+      <h4>$120</h4>
+         <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/1HlJybrXR1VjzB4hlk5BIBYhVyHA_xkwK/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card">
+    <img src="https://www.leathertalks.com/cdn/shop/files/24_76479a55-13f6-4a30-8f9c-fe65b75253b7.jpg" />
+    <div class="card-content">
+      <h3>ORCHARD ROAD (MEN)</h3>
+      <h4>$130</h4>
+        <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/1HlJybrXR1VjzB4hlk5BIBYhVyHA_xkwK/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="card">
+    <img src="https://cdn.brandfield.com/media/catalog/product/cache/2148b6ececc229623c3ab7d3f3406f16/7/6/7621701037367-02_sulyiumuymryrcqb.jpg" />
+    <div class="card-content">
+      <h3>SUNSET BOULEVARD (MEN)</h3>
+      <h4>$150</h4>
+         <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/1-vEXNQpJK6jBvhwINHx-K4HbkmUtjBs5/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+  <!-- CARD 5 -->
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/71d8kZqe8aL._AC_CR0%2C0%2C0%2C0_SX352_SY330_.jpg" />
+    <div class="card-content">
+      <h3>PARADOX WOMEN WALLET</h3>
+      <h4>$170</h4>
+       <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/1XZxRZNvdfpseL4-tbjFvydihJfJ2r5UF/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+  <!-- CARD 6 -->
+  <div class="card">
+    <img src="https://cdn01.pinkoi.com/product/E4a4n5Wr/0/10/640x530.jpg" />
+    <div class="card-content">
+      <h3>VITA WOMEN WALLET</h3>
+      <h4>$90</h4>
+         <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/1PIt4shBVNJSJLewWuceFkhYe-QinSn6C/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+  <!-- CARD 7 -->
+  <div class="card">
+    <img src="https://sagebrown.co.uk/cdn/shop/products/sagebrown-black-men-s-leather-zip-wallet-with-coin-purse-black-32810809458861.jpg?v=1676291567" />
+    <div class="card-content">
+      <h3>SYDNEY MEN WALLET</h3>
+      <h4>$70</h4>
+         <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/10Zf971R3uOMuBw-SVnGwcCH8pXqNjPhJ/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+  <!-- CARD 8 -->
+  <div class="card">
+    <img src="https://enchant.pk/cdn/shop/files/5_815f3615-ee01-4caa-97e0-6506a86195be.png?v=1717583912&width=1445" />
+    <div class="card-content">
+      <h3>BURANO MEN WALLET</h3>
+      <h4>$99</h4>
+         <a href="contact.html"><button>Add To Cart</button></a><br><br>
+      <a href="https://drive.google.com/file/d/1bzpaSO5ldHJ41gErTuCZgfRqQiCLNpfu/view?usp=sharing"><button>View More</button></a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="luxury-footer">
+  <div class="footer-container">
+
+    <!-- Brand -->
+    <div class="footer-column">
+      <h2>NEXTAG</h2>
+      <p>Discover luxury with NEXTAG, your go to destination for premium bags and wallets.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#shipping">Shipping</a></li>
+        <li><a href="#returns">Returns</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Social -->
+     <div class="footer-column">
+      <h3>Contact</h3>
+      <div class="footer-contact">
+        <a href="tel:+923001112233"><i class="fa-solid fa-phone"></i> +92 300 111 2233</a>
+        <a href="https://play.google.com/store/apps/details?id=com.google.android.gm&hl=en"><i class="fa-solid fa-envelope"></i> info@nextagfashion.com</a>
+      </div>
+    <div class="footer-column">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/" target="_blank" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/" target="_blank" class="facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://x.com/" target="_blank" class="twitter"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+
+  

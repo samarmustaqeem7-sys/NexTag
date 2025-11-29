@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SELECT YOUR BRANDS</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --maroon:#55091f;
+    --gold:#FFD700;
+    --cream:#f8f1e7;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ----------------------------- */
+/* NAVBAR */
+nav {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #55091f;
+  padding: 18px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+/* LOGO */
+.logo {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  cursor: pointer;
+  display: inline-block;
+  background: linear-gradient(90deg, #8b5e2b, #8b5e2b, #8b5e2b);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 3s infinite linear;
+  transition: transform 0.4s ease;
+}
+
+.logo:hover {
+  transform: scale(1.15) rotate(-2deg);
+}
+
+@keyframes shine {
+  0% { filter: brightness(0.8); letter-spacing: 4px; }
+  50% { filter: brightness(1.5); letter-spacing: 6px; }
+  100% { filter: brightness(0.8); letter-spacing: 4px; }
+}
+
+/* NAVBAR LINKS */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-size: 16px;
+  color: white;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* ICON STYLE */
+nav ul li a i {
+  margin-right: 8px;
+  font-size: 16px;
+  background: linear-gradient(90deg, #c79b62, #6d4c1e, #e6c79b);
+  -webkit-background-clip: text;
+  color: transparent;
+  transition: 0.4s ease;
+}
+
+/* Hover underline */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  background: goldenrod;
+  transition: 0.4s ease;
+}
+
+nav ul li a:hover::after {
+  left: 0;
+}
+
+/* Hover effects */
+nav ul li a:hover {
+  color: #b38b59;
+  text-shadow: 0 0 12px rgba(179, 139, 89, 0.6);
+}
+
+nav ul li a:hover i {
+  transform: translateY(-3px) scale(1.2);
+  filter: drop-shadow(0 0 6px rgba(179, 139, 89, 0.7));
+}
+
+/* ----------------- */
+/* DROPDOWN         */
+.dropdown{
+  width:400px;
+  margin:120px auto 20px auto;
+  position:relative;
+}
+.drop-btn{
+  width:100%;
+  padding:25px;
+  background:var(--maroon);
+  border:8px solid black;
+  color:white;
+  font-size:20px;
+  font-weight:700;
+  border-radius:15px;
+  cursor:pointer;
+  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:50px;
+}
+.drop-menu{
+  display:none;
+  background:#f1d9d9;
+  border:1px solid black;
+  margin-top:5px;
+  border-radius:12px;
+  overflow:hidden;
+}
+.drop-menu div{
+  padding:18px 15px;
+  cursor:pointer;
+  border-bottom:1px solid maroon;
+  color:black;
+  font-weight:600;
+  transition:0.3s;
+}
+.drop-menu div:hover{
+  background:black;
+  color:white;
+}
+
+/* ----------------- */
+/* BRAND CARDS       */
+.brand-gallery{
+  display:none;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:20px 40px 40px 40px;
+}
+.brand-gallery .card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.brand-gallery .card{
+  background:#f1d9d9;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.brand-gallery .card img{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+}
+.brand-gallery .card-content{
+  text-align:center;
+  padding:10px;
+}
+.brand-gallery .card-content h3{
+  margin:5px 0;
+  font-size:18px;
+}
+.brand-gallery .card-content h4{
+  color:maroon;
+  margin:5px 0;
+}
+.brand-gallery .card-content button{
+  width:140px;
+  margin-top:5px;
+  padding:8px 10px;
+  border:none;
+  background:var(--maroon);
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.brand-gallery .card-content button:hover{
+  background:black;
+  color:white;
+}
+
+/* ----------------- */
+/* VIDEO SLIDER      */
+.video-slider-section{
+  padding:20px;
+  margin:40px 0;
+  text-align:center;
+}
+.video-title{
+  font-size:28px; 
+  color:var(--maroon); 
+  margin-bottom:15px;
+}
+.video-slider{
+  display:flex;
+  overflow-x:auto;
+  gap:20px;
+  padding:15px;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.video-box{
+  flex: 0 0 auto;
+  width: 350px;
+  height: 450px;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+.video-box video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+}
+.video-slider::-webkit-scrollbar{
+  height:8px;
+}
+.video-slider::-webkit-scrollbar-thumb{
+  background:var(--maroon);
+  border-radius:4px;
+}
+@media(max-width:768px){
+  .video-box{ width:250px; height:150px; }
+}
+/* ----------------------------- */
+/* FOOTER STYLING               */
+/* ----------------------------- */
+.luxury-footer {
+    background: #f8f1e7;
+    padding: 60px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-column {
+    flex: 1 1 220px;
+    min-width: 200px;
+}
+
+.footer-column h2, 
+.footer-column h3 {
+    color: var(--maroon);
+    margin-bottom: 15px;
+}
+
+.footer-column p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: var(--maroon);
+    text-decoration: underline;
+}
+
+/* Contact links */
+.footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.footer-contact a:hover {
+    color: var(--maroon);
+}
+
+/* Social icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: white;
+    color: black;
+    font-size: 16px;
+    transition: 0.3s;
+    border: 1px solid #ccc;
+}
+
+.social-icons a:hover {
+    background: whitesmoke;
+    color: black;
+    border-color: var(--maroon);
+}
+
+/* Responsive Footer */
+@media(max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" style="color: white;">NEXTAG</div>
+  <ul>
+    <li><a href="home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+    <li><a href="shop.html"><i class="fa-solid fa-bag-shopping"></i>PRODUCTS</a></li>
+    <li><a href="contact.html"><i class="fa-solid fa-phone"></i> Contact</a></li>
+    <li><a href="about.html"><i class="fa-solid fa-star"></i> About</a></li>
+    <li><a href="CHOICES.html"><i class="fa-solid fa-list-check"></i> Choices</a></li>
+  </ul>
+</nav>
+
+<!-- DROPDOWN -->
+<div class="dropdown">
+  <button class="drop-btn" onclick="toggleDropdown()">
+    Choose Your Brand <i class="fa-solid fa-caret-down"></i>
+  </button>
+  <div class="drop-menu" id="menu">
+    <div onclick="showBrand('gucci')">GUCCI</div>
+    <div onclick="showBrand('lv')">LOUIS VUITTON</div>
+    <div onclick="showBrand('dior')">DIOR</div>
+    <div onclick="showBrand('chanel')">CHANEL</div>
+  </div>
+</div>
+<div id="gucci" class="brand-gallery">
+  <div class="card">
+    <img src="https://i.pinimg.com/736x/62/55/80/625580077743bd73e5b30284e69a3263.jpg">
+    <div class="card-content">
+      <h3>OPHIDIA WOMEN BAG</h3>
+      <h4>$250</h4>
+    <button>Buy Now</button>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://img.vitkac.com/uploads/product_thumb/TORBA%20700457%2018YSG-1142/up/2.jpg">
+    <div class="card-content">
+      <h3>HORSEBI MEN BAG</h3>
+      <h4>$300</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+   <div class="card">
+    <img src="https://jp-brands.com/cdn/shop/files/F4106490-21_800x.jpg?v=1741501572">
+    <div class="card-content">
+      <h3>JACKIE WOMEN BAG</h3>
+      <h4>$300</h4>
+ <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://hutch.pk/cdn/shop/files/Gucci_Wallet_For_Men_Cow_Leather_Black_medium.png?v=1731068426">
+    <div class="card-content">
+      <h3>MARMONT MEN WALLET</h3>
+      <h4>$280</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+</div>
+
+<div id="lv" class="brand-gallery">
+  <div class="card">
+    <img src="https://ae01.alicdn.com/kf/S9f803e2ad1cb4f13a648d45d6f57d043l.jpg">
+    <div class="card-content">
+      <h3>ALMA LV WOMEN BAG </h3>
+      <h4>$250</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://me.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-soft-trunk--M44730_PM1_Cropped%20worn%20view.jpg?impolicy=bgcolor&bgcolor=%23f8f8f8">
+    <div class="card-content">
+      <h3>ALMA LV WOMEN BAG </h3>
+      <h4>$250</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://sites.create-cdn.net/siteimages/24/5/0/245036/20/0/8/20080262/1000x750.JPG?1658851892">
+    <div class="card-content">
+      <h3> VICTORINE LV WOMEN WALLET </h3>
+      <h4>$280</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+  
+  <div class="card">
+    <img src="https://di2ponv0v5otw.cloudfront.net/posts/2023/03/18/64161172308f071b04b3c997/m_641611de308f0777e9b3cd6c.jpg">
+    <div class="card-content">
+      <h3> TAIGARAMA MEN LV WALLET </h3>
+      <h4>$280</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+
+</div>
+
+<div id="dior" class="brand-gallery">
+
+    <div class="card">
+    <img src="https://images.preview.ph/preview/images/2021/04/18/person-wearing-bobby-bag-insert-6.jpg">
+    <div class="card-content">
+      <h3>BOBY WOMEN BAG</h3>
+      <h4>$310</h4>
+      <button>Buy Now</button>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://image-raw.reversible.com/raw_images/561ca7296c018ffed012b287c5779f69df842282bf261eb234431dd6a129b6e8">
+    <div class="card-content">
+      <h3>SADDLE MEN BAG</h3>
+      <h4>$460</h4>
+      <button>Buy Now</button>
+    </div>
+  </div>
+  
+  <div class="card">
+    <img src="https://images.bobbies.com/M22/L-M22WO-MAB02/1024/Mabillon-Bois_de_Rose-MAB02-04-55284229.jpg">
+    <div class="card-content">
+      <h3>PETITE MAROOQUINERIE WALLET</h3>
+      <h4>$290</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVROAMnq8PUTadWaip8DON8Unbukl_x3E3Tg&s">
+    <div class="card-content">
+      <h3>CD ICON MEN WALLET</h3>
+      <h4>$310</h4>
+     <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+</div>
+
+
+<div id="chanel" class="brand-gallery">
+    <div class="card">
+    <img src="https://www.parisawang.com/cdn/shop/files/N0417-80435.jpg?v=1761247828&width=1946">
+    <div class="card-content">
+      <h3>GABRIELLE WOMEN BAGS</h3>
+      <h4>$320</h4>
+ <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://aiksow.pk/wp-content/uploads/2023/09/100-Genuine-Leather-Men-Chest-Bag-Male-Shoulder-Bag-Messenger-Bag-Casual-Crossbody-Bag-Fashion-Men-1.jpg">
+    <div class="card-content">
+      <h3>TRENDY CC MEN BAGS</h3>
+      <h4>$270</h4>
+      <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+  
+  <div class="card">
+    <img src="https://lovelotsluxury.com/cdn/shop/products/Photo5-1-23_21739PM_2_CompressMyImage.jpg?v=1672902206">
+    <div class="card-content">
+      <h3>LONG FLAP WOMEN WALLET</h3>
+      <h4>$300</h4>
+     <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://charsole.pk/cdn/shop/files/baellerylongwallet_10.jpg?v=1762233554&width=1024">
+    <div class="card-content">
+      <h3>CARDS HOLDER MEN WALLETS</h3>
+      <h4>$300</h4>
+    <a href="contact.html"><button>Buy Now</button></a>
+    </div>
+  </div>
+</div>
+<script>
+  // Toggle dropdown menu
+  function toggleDropdown() {
+    const menu = document.getElementById('menu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+  }
+
+  // Show brand gallery
+  function showBrand(brand) {
+    const galleries = document.querySelectorAll('.brand-gallery');
+    galleries.forEach(g => g.style.display = 'none'); // hide all galleries
+    document.getElementById(brand).style.display = 'grid'; // show selected brand
+  }
+
+  // Optional: close dropdown if clicked outside
+  window.addEventListener('click', function(e) {
+    const dropdown = document.querySelector('.dropdown');
+    const menu = document.getElementById('menu');
+    if (!dropdown.contains(e.target)) {
+      menu.style.display = 'none';
+    }
+  });
+</script>
+
+
+
+
+
+<!-- VIDEO SLIDER -->
+<section class="video-slider-section">
+ 
+  <h2 class="video-title">Luxury Brand Clips</h2>
+  
+  <div class="video-slider">
+    <div class="video-box"><video autoplay muted loop playsinline src="https://v1.pinimg.com/videos/mc/720p/ee/c5/6f/eec56fe8b33bc85b286d1d9f0761bbff.mp4"></video></div>
+    <div class="video-box"><video autoplay muted loop playsinline src="https://v1.pinimg.com/videos/mc/720p/c1/9c/9c/c19c9c5bfd9311e47d96c02e9b6464c2.mp4"></video></div>
+    <div class="video-box"><video autoplay muted loop playsinline src="https://v1.pinimg.com/videos/mc/720p/d4/38/3b/d4383ba649729ccb292ff9f796bed674.mp4"></video></div>
+      <div class="video-box">
+        <video autoplay muted loop src="https://www.shutterstock.com/shutterstock/videos/3646144571/preview/stock-footage-unrecognizable-businessmen-wearing-formal-black-suits-and-leather-shoes-walking-outside-office.webm"></video>
+      </div>
+  </div>
+ 
+  <hr>
+</section>
+
+<!-- FOOTER -->
+<footer class="luxury-footer">
+  <div class="footer-container">
+
+    <!-- Brand -->
+    <div class="footer-column">
+      <h2>NEXTAG</h2>
+      <p>Discover luxury with NEXTAG, your go to destination for premium bags and wallets.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#shipping">Shipping</a></li>
+        <li><a href="#returns">Returns</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a href="#privacy">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Social -->
+     <div class="footer-column">
+      <h3>Contact</h3>
+      <div class="footer-contact">
+        <a href="tel:+923001112233"><i class="fa-solid fa-phone"></i> +92 300 111 2233</a>
+        <a href="https://play.google.com/store/apps/details?id=com.google.android.gm&hl=en"><i class="fa-solid fa-envelope"></i> info@nextagfashion.com</a>
+      </div>
+    <div class="footer-column">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/" target="_blank" class="instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/" target="_blank" class="facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://x.com/" target="_blank" class="twitter"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+
+  
